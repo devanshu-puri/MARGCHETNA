@@ -4,7 +4,7 @@ import PlaceholderSlot from '../shared/PlaceholderSlot';
 
 export default function VehicleStatusCard() {
   return (
-    <GlassCard accentColour="var(--blue)" style={{ padding: '16px' }}>
+    <GlassCard accentType="orange" style={{ padding: '24px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
         <h3 style={{ margin: 0 }}>Vehicle Status</h3>
         <span className="font-mono" style={{ fontSize: '9px', padding: '2px 6px', background: 'rgba(0,212,255,0.1)', color: 'var(--blue)', borderRadius: '4px' }}>Harman Ready Upgrade</span>

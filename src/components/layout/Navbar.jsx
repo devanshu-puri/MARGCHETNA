@@ -1,104 +1,111 @@
 import React from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import StatusDot from '../shared/StatusDot';
 import { mqttIsConnected } from '../../services/mqtt';
 import { useVehicles } from '../../hooks/useVehicles';
 
 export default function Navbar() {
   const navigate = useNavigate();
-  // We use useVehicles to get SUMO connection status
   const { isConnected: backendConnected } = useVehicles();
   const isMqttConnected = mqttIsConnected();
 
   const navLinks = [
-    { name: 'Overview', path: '/' },
-    { name: 'Live Dashboard', path: '/dashboard' },
-    { name: 'AI Models', path: '/models' },
-    { name: 'Architecture', path: '/architecture' },
-    { name: 'Harman', path: '/harman' },
-    { name: 'Innovation', path: '/innovation' },
+    { name: 'About', path: '/' },
+    { name: 'Dashboard', path: '/dashboard' },
+    { name: 'Models', path: '/models' },
+    { name: 'Timeline', path: '/timeline' },
+    { name: 'Committee', path: '/harman' },
   ];
 
   return (
-    <nav style={{
-      height: '56px',
-      position: 'sticky',
-      top: 0,
-      zIndex: 1000,
-      background: 'rgba(6,8,15,0.92)',
-      backdropFilter: 'blur(20px)',
-      borderBottom: '1px solid rgba(0,212,255,0.10)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      padding: '0 24px'
-    }}>
-      {/* Left */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-        <div style={{ position: 'relative', width: '32px', height: '32px', borderRadius: '6px', border: '1.5px solid var(--blue)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <div style={{ position: 'absolute', inset: '-4px', border: '1px solid var(--blue)', borderRadius: '10px', opacity: 0.3, animation: 'pulse-ring 2.5s infinite' }} />
-          <span className="font-mono text-neon" style={{ fontSize: '12px', fontWeight: 700 }}>SN</span>
-        </div>
-        <div>
-          <div style={{ fontSize: '15px', fontWeight: 700, fontFamily: 'var(--font-ui)' }}>Synapse Nexus AI</div>
-          <div className="font-mono" style={{ fontSize: '9px', color: 'var(--blue)' }}>Bengaluru · Track 01 · Harman Automotive</div>
-        </div>
-      </div>
-
-      {/* Centre */}
-      <div style={{ display: 'flex', gap: '32px' }}>
-        {navLinks.map(link => (
-          <NavLink
-            key={link.path}
-            to={link.path}
-            style={({ isActive }) => ({
-              fontSize: '13px',
-              color: isActive ? 'var(--blue)' : 'var(--text1)',
-              borderBottom: isActive ? '2px solid var(--blue)' : '2px solid transparent',
-              paddingBottom: '18px',
-              paddingTop: '18px',
-              transition: 'all 0.2s'
-            })}
-          >
-            {link.name}
-          </NavLink>
-        ))}
-      </div>
-
-      {/* Right */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '24px' }}>
-        <button
-          onClick={() => navigate('/dashboard')}
-          style={{
-            background: 'linear-gradient(135deg, var(--blue), var(--purple))',
-            color: '#000',
-            fontFamily: 'var(--font-ui)',
-            fontSize: '11px',
-            fontWeight: 700,
-            padding: '6px 16px',
-            borderRadius: '6px',
-            border: 'none',
-            cursor: 'pointer',
-            boxShadow: '0 0 16px rgba(0,212,255,0.3)',
-            transition: 'all 0.2s',
-          }}
-          onMouseOver={(e) => {
-            e.currentTarget.style.transform = 'scale(1.04) translateY(-1px)';
-            e.currentTarget.style.filter = 'brightness(1.15)';
-          }}
-          onMouseOut={(e) => {
-            e.currentTarget.style.transform = 'none';
-            e.currentTarget.style.filter = 'none';
-          }}
+    <div style={{ position: 'fixed', top: '24px', width: '100%', display: 'flex', justifyContent: 'center', zIndex: 1000, pointerEvents: 'none' }}>
+      <nav style={{
+        background: 'rgba(30, 27, 75, 0.55)',
+        backdropFilter: 'blur(20px)',
+        WebkitBackdropFilter: 'blur(20px)',
+        border: '1px solid rgba(221, 214, 254, 0.15)',
+        borderRadius: '100px',
+        padding: '8px 8px 8px 24px',
+        display: 'flex',
+        alignItems: 'center',
+        gap: '48px',
+        pointerEvents: 'auto',
+        boxShadow: '0 8px 32px rgba(10, 10, 20, 0.5)',
+      }}>
+        
+        {/* Left: Logo */}
+        <div 
+          onClick={() => navigate('/')}
+          style={{ display: 'flex', alignItems: 'center', gap: '12px', cursor: 'pointer' }}
         >
-          Launch Demo →
-        </button>
-        <div style={{ display: 'flex', gap: '12px' }}>
-          <StatusDot colour="var(--green)" label="Backend" animated={backendConnected} />
-          <StatusDot colour="var(--blue)" label="MQTT" animated={isMqttConnected} />
-          <StatusDot colour="var(--teal)" label="SUMO" animated={backendConnected} />
+          <div style={{ width: '26px', height: '26px', borderRadius: '6px', border: '2px solid var(--bg2)', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(139,92,246,0.15)' }}>
+            <span className="font-mono" style={{ color: 'var(--bg3)', fontSize: '11px', fontWeight: 800 }}>SN</span>
+          </div>
+          <div style={{ fontSize: '15px', fontWeight: 700, letterSpacing: '0.04em', color: 'var(--text0)' }}>
+            SYNAPSE <span style={{ opacity: 0.5, fontWeight: 400 }}>AI</span>
+          </div>
         </div>
-      </div>
-    </nav>
+
+        {/* Centre: Links */}
+        <div style={{ display: 'flex', gap: '4px' }}>
+          {navLinks.map(link => (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              style={({ isActive }) => ({
+                fontSize: '15px',
+                fontWeight: 500,
+                color: isActive ? 'var(--bg3)' : 'var(--text1)',
+                background: isActive ? 'rgba(139,92,246,0.2)' : 'transparent',
+                border: isActive ? '1px solid rgba(221,214,254,0.2)' : '1px solid transparent',
+                padding: '8px 18px',
+                borderRadius: '100px',
+                transition: 'all 0.2s ease',
+              })}
+              onMouseOver={(e) => { e.currentTarget.style.color = 'var(--bg3)'; }}
+              onMouseOut={(e) => {
+                const active = e.currentTarget.style.background.includes('0.2');
+                e.currentTarget.style.color = active ? 'var(--bg3)' : 'var(--text1)';
+              }}
+            >
+              {link.name}
+            </NavLink>
+          ))}
+        </div>
+
+        {/* Right: Demo Button */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
+          {/* Status dots */}
+          <div style={{ display: 'flex', gap: '6px', opacity: 0.75 }}>
+            <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: backendConnected ? 'var(--green)' : 'var(--red)' }} title="Backend" />
+            <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: isMqttConnected ? 'var(--bg2)' : 'var(--red)' }} title="MQTT" />
+          </div>
+
+          <button
+            onClick={() => navigate('/dashboard')}
+            style={{
+              background: 'linear-gradient(135deg, var(--bg2) 0%, #6D28D9 100%)',
+              color: '#FFFFFF',
+              fontFamily: 'var(--font-ui)',
+              fontSize: '14px',
+              fontWeight: 700,
+              padding: '10px 24px',
+              borderRadius: '100px',
+              border: '1px solid rgba(221,214,254,0.2)',
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px',
+              transition: 'all 0.2s',
+              boxShadow: '0 4px 16px rgba(139,92,246,0.3)',
+            }}
+            onMouseOver={(e) => { e.currentTarget.style.transform = 'scale(1.03)'; e.currentTarget.style.boxShadow = '0 6px 24px rgba(139,92,246,0.5)'; }}
+            onMouseOut={(e) => { e.currentTarget.style.transform = 'none'; e.currentTarget.style.boxShadow = '0 4px 16px rgba(139,92,246,0.3)'; }}
+          >
+            LIVE DEMO
+            <div style={{ width: '7px', height: '7px', borderRadius: '50%', background: 'var(--bg3)', animation: 'blink 2s infinite' }} />
+          </button>
+        </div>
+      </nav>
+    </div>
   );
 }

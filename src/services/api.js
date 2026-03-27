@@ -1,93 +1,71 @@
-import axios from 'axios';
+/**
+ * services/api.js
+ * Clean API layer using native fetch with AbortController.
+ * ENV: set VITE_BACKEND_URL in .env to override default.
+ */
 
-// TODO: replace with your deployed Google Cloud Run URL
-const BASE_URL = import.meta.env.REACT_APP_BACKEND_URL || 'http://localhost:8000';
+const BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:8000';
 
-const api = axios.create({
-  baseURL: BASE_URL,
-  timeout: 5000,
-  headers: { 'Content-Type': 'application/json' },
-});
-
-// ── TRAJECTORY PREDICTION ─────────────────────────────
-// TODO: replace MOCK_TRAJECTORY with this call
-export async function predictTrajectory(agents) {
-  try {
-    const response = await api.post('/predict', { agents });
-    return response.data;
-  } catch (err) {
-    console.error('[api] predictTrajectory failed:', err.message);
-    throw err;
-  }
+// ── Generic fetch helper with AbortController ─────────────────────────────
+async function apiFetch(path, signal) {
+  const res = await fetch(`${BASE_URL}${path}`, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
 }
 
-// ── RISK ASSESSMENT ───────────────────────────────────
-// TODO: replace MOCK_ALERTS with this call
-export async function getRisk(egoState, nearbyAgents) {
-  try {
-    const response = await api.post('/risk', { egoState, nearbyAgents });
-    return response.data;
-  } catch (err) {
-    console.error('[api] getRisk failed:', err.message);
-    throw err;
-  }
+// ── Trajectory / agents ───────────────────────────────────────────────────
+// GET /agents → { agents: [...], ade, fde }
+export async function getAgents(signal) {
+  return apiFetch('/agents', signal);
 }
 
-// ── ROUTE SCORING ─────────────────────────────────────
-// TODO: replace MOCK_ROUTES with this call
+// Alias kept for adapter layer compatibility
+export const getTrajectories = getAgents;
+
+// ── Vehicles ──────────────────────────────────────────────────────────────
+export async function getVehicles(signal) {
+  return apiFetch('/vehicles', signal);
+}
+
+// ── Alerts ────────────────────────────────────────────────────────────────
+export async function getAlerts(signal) {
+  return apiFetch('/alerts', signal);
+}
+
+// ── Inference (Colab ONNX model) ──────────────────────────────────────────
+export async function predictTrajectory(agents, signal) {
+  const res = await fetch(`${BASE_URL}/predict`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ agents }),
+    signal,
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  return res.json();
+}
+
+// ── Legacy endpoints ──────────────────────────────────────────────────────
 export async function scoreRoutes(origin, destination) {
-  try {
-    const response = await api.post('/route', { origin, destination });
-    return response.data;
-  } catch (err) {
-    console.error('[api] scoreRoutes failed:', err.message);
-    throw err;
-  }
+  const res = await fetch(`${BASE_URL}/route`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ origin, destination }),
+  });
+  return res.json();
 }
 
-// ── SIGNAL HEATMAP ────────────────────────────────────
-// TODO: replace MOCK_SIGNAL_GRID with this call
-export async function getSignalHeatmap(bbox) {
-  try {
-    const response = await api.get('/signal-heatmap', { params: bbox });
-    return response.data;
-  } catch (err) {
-    console.error('[api] getSignalHeatmap failed:', err.message);
-    throw err;
-  }
-}
-
-// ── EVENTS FEED ───────────────────────────────────────
-export async function getEvents(limit = 20) {
-  try {
-    const response = await api.get('/events', { params: { limit } });
-    return response.data;
-  } catch (err) {
-    console.error('[api] getEvents failed:', err.message);
-    throw err;
-  }
-}
-
-// ── ROUTE EXPLANATION (Claude Haiku LLM) ─────────────
 export async function explainRoute(routeData) {
-  try {
-    const response = await api.post('/api/route-explain', routeData);
-    return response.data;
-  } catch (err) {
-    console.error('[api] explainRoute failed:', err.message);
-    throw err;
-  }
+  const res = await fetch(`${BASE_URL}/api/route-explain`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(routeData),
+  });
+  return res.json();
 }
 
-// ── AGENT DENSITY ─────────────────────────────────────
-export async function getAgentDensity(corridor) {
-  try {
-    const response = await api.post('/agent-density', corridor);
-    return response.data;
-  } catch (err) {
-    console.error('[api] getAgentDensity failed:', err.message);
-    throw err;
-  }
+export async function getSignalHeatmap(bbox) {
+  return apiFetch(`/signal-heatmap?${new URLSearchParams(bbox)}`);
 }
 
-export default api;
+// TODO: replace polling with WebSocket upgrade:
+// const ws = new WebSocket(`${BASE_URL.replace('http','ws')}/ws/trajectory`);

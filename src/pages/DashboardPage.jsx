@@ -1,60 +1,55 @@
 import React, { useState } from 'react';
-import MetricBadge from '../components/shared/MetricBadge';
 import MapEngine from '../components/map/MapEngine';
 import VehicleStatusCard from '../components/dashboard/VehicleStatusCard';
 import TrajectoryPanel from '../components/dashboard/TrajectoryPanel';
-import RiskEnginePanel from '../components/dashboard/RiskEnginePanel';
 import AlertsPanel from '../components/dashboard/AlertsPanel';
 import CANIPanel from '../components/dashboard/CANIPanel';
-import ConnectivityPanel from '../components/dashboard/ConnectivityPanel';
-import MetricsPanel from '../components/dashboard/MetricsPanel';
-import RoutePanel from '../components/dashboard/RoutePanel';
-import LLMPanel from '../components/dashboard/LLMPanel';
 
 export default function DashboardPage() {
-  // Shared state that components might trigger or listen to
   const [layersToggled, setLayersToggled] = useState({
     vehicleLayer: true,
     pedestrianLayer: true,
-    cyclistLayer: true,
     trajectoryLayer: true,
-    collisionLayer: true,
-    wrongWayLayer: true,
-    signalHeatmapLayer: false
+    signalHeatmapLayer: true,
   });
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', height: 'calc(100vh - 56px)' }}>
-      {/* Top Command Bar */}
-      <div style={{ height: '44px', background: 'rgba(13,17,23,0.9)', borderBottom: '1px solid var(--border)', display: 'flex', alignItems: 'center', padding: '0 24px', gap: '32px' }}>
-        <MetricBadge value="1.31m" label="ADE" colour="var(--teal)" />
-        <MetricBadge value="12" label="V2N Alerts" colour="var(--red)" />
-        <MetricBadge value="45" label="Notifs Deferred" colour="var(--orange)" />
-        <MetricBadge value="47" label="Live Vehicles" colour="var(--blue)" />
-        <MetricBadge value="82%" label="Signal Coverage" colour="var(--purple)" />
-        <MetricBadge value="2.40m" label="FDE" colour="var(--gold)" />
+    <div style={{ padding: '32px 48px', minHeight: 'calc(100vh - 80px)', display: 'flex', flexDirection: 'column', marginTop: '60px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginBottom: '32px' }}>
+        <div>
+          <h2 style={{ fontSize: '32px', margin: 0, color: 'var(--text0)' }}>LIVE INTELLIGENCE.</h2>
+          <div className="font-mono" style={{ color: 'var(--text1)', fontSize: '12px', marginTop: '8px', letterSpacing: '0.05em' }}>
+            BENGALURU ORR SECTOR 4 · 47 ACTIVE VEHICLES
+          </div>
+        </div>
       </div>
 
-      {/* Main Two-Column Layout */}
-      <div style={{ display: 'flex', flex: 1, overflow: 'hidden' }}>
+      {/* Structured Bento Grid */}
+      <div style={{ 
+        display: 'grid', 
+        gridTemplateColumns: 'minmax(300px, 1fr) minmax(500px, 2fr) minmax(320px, 1fr)', 
+        gridTemplateRows: '1fr',
+        gap: '24px',
+        flex: 1
+      }}>
         
-        {/* Left: Map Engine (68%) */}
-        <div style={{ flex: '0 0 68%', position: 'relative', borderRight: '1px solid var(--border)', background: 'var(--bg0)' }}>
+        {/* Left Column: Diagnostics */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
+          <VehicleStatusCard />
+          <CANIPanel />
+        </div>
+
+        {/* Center Column: Massive Map View */}
+        <div style={{ position: 'relative', borderRadius: '24px', overflow: 'hidden', border: '1px solid var(--border)', minHeight: '650px', background: 'var(--bg1)' }}>
           <MapEngine layersToggled={layersToggled} setLayersToggled={setLayersToggled} />
         </div>
 
-        {/* Right: Control Panels (32%) */}
-        <div className="scroll-y" style={{ flex: '0 0 32%', padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px', background: 'var(--bg1)' }}>
-          <VehicleStatusCard />
+        {/* Right Column: Alerts & AI */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
           <TrajectoryPanel />
-          <RiskEnginePanel />
           <AlertsPanel />
-          <CANIPanel />
-          <ConnectivityPanel />
-          <MetricsPanel />
-          <RoutePanel />
-          <LLMPanel />
         </div>
+
       </div>
     </div>
   );

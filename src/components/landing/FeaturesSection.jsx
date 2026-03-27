@@ -6,55 +6,44 @@ export default function FeaturesSection() {
     {
       title: "Predictive Trajectory AI",
       body: "Social Transformer trained on nuScenes predicts where every pedestrian and cyclist will be in the next 3 seconds, generating 3 multi-modal path hypotheses per agent.",
-      badge: "Social LSTM · nuScenes · ADE 1.31m",
-      color: "var(--teal)",
-      icon: "🛤️"
+      badge: "Social LSTM · ADE 1.31m"
     },
     {
       title: "Risk Intelligence Engine",
-      body: "Computes Time-to-Collision in real time. When predicted trajectory intersects the ego-vehicle path within 2.5 seconds, a V2N collision-risk alert fires instantly.",
-      badge: "TTC Engine · Bayesian Filter · <5ms",
-      color: "var(--orange)",
-      icon: "🛡️"
+      body: "Computes Time-to-Collision in real time. When predicted trajectory intersects the ego-vehicle path, a V2N collision-risk alert fires instantly.",
+      badge: "Bayesian Filter · <5ms"
     },
     {
       title: "Network-Aware Routing",
       body: "Routes scored on three factors: ETA, 4G connectivity reliability, and predicted pedestrian conflict density. Avoids dead zones before you reach them.",
-      badge: "XGBoost NSR · HERE Maps · Claude Haiku",
-      color: "var(--blue)",
-      icon: "🗺️"
-    },
-    {
-      title: "Context-Aware Notifications",
-      body: "CANI LSTM classifies your driving manoeuvre at 10 Hz. Non-urgent notifications are silenced during lane changes, intersections, and high-pedestrian zones automatically.",
-      badge: "CANI LSTM · BiLSTM · <10ms",
-      color: "var(--purple)",
-      icon: "🔕"
-    },
-    {
-      title: "V2N Safety Alerts",
-      body: "Wrong-way vehicles and predicted collision corridors are broadcast to all NEXUS-enabled vehicles within 500 metres via MQTT V2N. Fully ETSI ITS protocol compatible.",
-      badge: "MQTT · Harman Ready Aware · ETSI ITS",
-      color: "var(--red)",
-      icon: "📡"
+      badge: "XGBoost NSR · HERE Maps"
     }
   ];
 
   return (
-    <div style={{ marginTop: '100px' }}>
-      <h2 style={{ textAlign: 'center', fontSize: '32px', marginBottom: '48px' }}>Five AI Capabilities, One Platform</h2>
+    <div style={{ marginTop: '100px', marginBottom: '160px' }}>
+      <h2 style={{ textAlign: 'center', marginBottom: '64px' }}>Core Capabilities</h2>
       
-      <div style={{ display: 'flex', gap: '20px', overflowX: 'auto', paddingBottom: '20px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '24px' }}>
         {features.map((f, i) => (
-          <GlassCard key={i} accentColour={f.color} style={{ minWidth: '300px', flex: 1, padding: '24px', display: 'flex', flexDirection: 'column' }}>
-            <div style={{ width: '40px', height: '40px', borderRadius: '50%', backgroundColor: `rgba(255,255,255,0.05)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', marginBottom: '16px' }}>
-              {f.icon}
+          <GlassCard key={i} className="glow-purple" style={{ padding: '36px', display: 'flex', flexDirection: 'column' }}>
+            <div style={{
+              fontSize: '22px', fontWeight: 700, marginBottom: '16px',
+              background: 'linear-gradient(135deg, var(--bg3), var(--bg2))',
+              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent'
+            }}>
+              {f.title}
             </div>
-            <div style={{ fontSize: '15px', fontWeight: 600, marginBottom: '8px' }}>{f.title}</div>
-            <p style={{ fontSize: '13px', color: 'var(--text1)', lineHeight: 1.6, flex: 1 }}>
+            <p style={{ fontSize: '16px', lineHeight: 1.7, flex: 1 }}>
               {f.body}
             </p>
-            <div className="font-mono" style={{ fontSize: '9px', padding: '6px 10px', background: 'rgba(255,255,255,0.05)', borderRadius: '4px', marginTop: '16px', display: 'inline-block' }}>
+            <div className="font-mono" style={{
+              fontSize: '13px', padding: '8px 14px',
+              background: 'rgba(139,92,246,0.15)',
+              border: '1px solid rgba(221,214,254,0.15)',
+              borderRadius: '8px', marginTop: '24px',
+              display: 'inline-block', color: 'var(--bg3)'
+            }}>
               {f.badge}
             </div>
           </GlassCard>

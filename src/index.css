@@ -1,32 +1,49 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Economica:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+@font-face {
+  font-family: 'Mango Grotesque';
+  src: local('Mango Grotesque Variable'), local('Mango Grotesque');
+  /* Add url() here if you have the .woff2 files in the public folder */
+  font-weight: 100 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Vercetti';
+  src: local('Vercetti Regular'), local('Vercetti');
+  /* Add url() here if you have the .woff2 files in the public folder */
+  font-weight: 400;
+  font-style: normal;
+}
 
 :root {
-  --bg0:       #06080F;
-  --bg1:       #0D1117;
-  --bg2:       #161B22;
-  --bg3:       #1C2333;
-  --border:    #21262D;
-  --border2:   #30363D;
-  --blue:      #00D4FF;
-  --blue-dim:  #003A52;
-  --purple:    #7B61FF;
-  --purple-dim:#1A1240;
-  --red:       #FF4D6A;
-  --red-dim:   #2D0A12;
-  --orange:    #FF9B3D;
-  --orange-dim:#2D1500;
-  --green:     #00E676;
-  --green-dim: #002B18;
-  --gold:      #FFD060;
-  --gold-dim:  #2A1F00;
-  --teal:      #00E5C3;
-  --teal-dim:  #003530;
-  --text0:     #E6EDF3;
-  --text1:     #8B949E;
-  --text2:     #484F58;
+  /* New Image Palette Colors */
+  --bg0:       #0A0A14; /* Deepest shadow */
+  --bg1:       #1E1B4B; /* Dark rim */
+  --bg2:       #8B5CF6; /* Mid-tone */
+  --bg3:       #DDD6FE; /* Light chrome */
+  
+  --border:    rgba(221, 214, 254, 0.15); /* Light chrome transparent */
+  --border2:   rgba(221, 214, 254, 0.05);
+  
+  /* Legacy brand colors kept for compatibility */
+  --brand-orange: #EB6B26;
+  --brand-blue:   #3B82F6;
+  
+  --text0:     #FFFFFF;
+  --text1:     #EDE9FE; /* Brighter lavender for readable secondary text */
+  --text2:     #A78BFA; /* Lighter purple for tertiary — easier on eyes */
 
-  --font-ui:   'Inter', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --red:       #EF4444;
+  --orange:    #F97316;
+  --green:     #10B981;
+  --blue:      #3B82F6;
+  --purple:    #8B5CF6;
+  --teal:      #14B8A6;
+
+  --font-ui:      'Economica', system-ui, sans-serif;
+  --font-heading: 'Mango Grotesque', sans-serif;
+  --font-mono:    'Vercetti', monospace;
 }
 
 * {
@@ -38,109 +55,127 @@
 body {
   font-family: var(--font-ui);
   background-color: var(--bg0);
+  background: radial-gradient(circle at 15% 50%, rgba(30, 27, 75, 1) 0%, rgba(10, 10, 20, 1) 50%, rgba(10, 10, 20, 1) 100%);
+  background-attachment: fixed;
   color: var(--text0);
-  font-size: 13px;
+  font-size: 20px; /* Bumped: Economica runs small — 20px ensures small numbers are legible */
   line-height: 1.6;
   overflow-x: hidden;
 }
 
+/* Subtle Tech Grid Overlay */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 9999;
-  background: repeating-linear-gradient(
-    0deg, transparent, transparent 2px,
-    rgba(0,212,255,0.012) 2px, rgba(0,212,255,0.012) 4px
-  );
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(221,214,254,0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(221,214,254,0.02) 1px, transparent 1px);
 }
 
 a {
   text-decoration: none;
   color: inherit;
+  transition: all 0.3s ease;
 }
 
-/* Typography Scale */
-h1 { font-size: 32px; font-weight: 700; }
-h2 { font-size: 22px; font-weight: 600; }
-h3 { font-size: 16px; font-weight: 600; }
-h4 { font-size: 13px; font-weight: 500; }
+/* Typography Hierarchy */
+h1 { font-family: var(--font-heading); font-size: 72px; font-weight: 800; letter-spacing: 0.02em; line-height: 1.1; color: var(--text0); }
+h2 { font-family: var(--font-heading); font-size: 56px; font-weight: 800; letter-spacing: 0.01em; line-height: 1.2; color: var(--text0); }
+h3 { font-family: var(--font-heading); font-size: 32px; font-weight: 700; letter-spacing: 0.01em; color: var(--text0); }
+h4 { font-family: var(--font-heading); font-size: 24px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bg3); }
+
+p { font-size: 1.05rem; color: var(--text1); line-height: 1.7; }
+small { font-size: 0.9rem; color: var(--text2); }
+label { font-size: 0.95rem; color: var(--text1); }
+
+/* Small text / numeric read-out utilities */
+.text-sm   { font-size: 0.9rem;  color: var(--text1); }
+.text-xs   { font-size: 0.8rem;  color: var(--text2); }
+.text-data { font-family: var(--font-mono); font-size: 1.1rem; font-weight: 600; letter-spacing: 0.04em; color: var(--text0); }
+
+/* Contrast helpers — dark background → use light text, light background → use dark text */
+.text-on-dark  { color: #FFFFFF; }
+.text-on-light { color: #1E1B4B; }
+
+/* Light section background with dark-contrasting content */
+.bg-light-section {
+  background: rgba(221, 214, 254, 0.12);
+  color: #1E1B4B;
+}
+.bg-light-section h1,
+.bg-light-section h2,
+.bg-light-section h3,
+.bg-light-section h4,
+.bg-light-section p,
+.bg-light-section small { color: #1E1B4B; }
 
 .font-mono {
   font-family: var(--font-mono);
 }
 
-/* Glassmorphism utility */
+/* Reconfigured Glass Panel (Bento style) */
 .glass-panel {
-  background: rgba(13, 17, 23, 0.75);
-  backdrop-filter: blur(16px) saturate(160%);
-  -webkit-backdrop-filter: blur(16px) saturate(160%);
-  border: 1px solid rgba(0, 212, 255, 0.08);
-  border-radius: 12px;
-  box-shadow: 0 4px 24px rgba(0, 212, 255, 0.06), inset 0 1px 0 rgba(255,255,255,0.04);
+  background: rgba(30, 27, 75, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 rgba(10, 10, 20, 0.37);
+  transition: all 0.3s ease;
 }
 
-.glass-panel-alert {
-  box-shadow: 0 4px 24px rgba(255, 77, 106, 0.12);
+.glass-panel:hover {
+  background: rgba(30, 27, 75, 0.6);
+  border: 1px solid rgba(221, 214, 254, 0.3);
 }
 
-.glass-panel-route {
-  box-shadow: 0 4px 24px rgba(123, 97, 255, 0.08);
+/* Accent Glow classes */
+.glow-purple {
+  border-top: 2px solid var(--bg2);
+  box-shadow: 0 4px 32px rgba(139, 92, 246, 0.15);
+}
+.glow-chrome {
+  border-top: 2px solid var(--bg3);
+  box-shadow: 0 4px 32px rgba(221, 214, 254, 0.15);
+}
+
+/* Legacy Accent Glow classes */
+.glow-orange {
+  border-top: 2px solid var(--brand-orange);
+  box-shadow: 0 4px 32px rgba(235, 107, 38, 0.05);
+}
+.glow-blue {
+  border-top: 2px solid var(--brand-blue);
+  box-shadow: 0 4px 32px rgba(59, 130, 246, 0.05);
 }
 
 /* Animations */
-@keyframes pulse-ring {
-  0%, 100% { opacity: 0.4; transform: scale(1); }
-  50% { opacity: 0.1; transform: scale(1.15); }
-}
-
 @keyframes blink {
   0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
-}
-
-@keyframes alert-expand {
-  0% { transform: scale(0.4); opacity: 0.9; }
-  100% { transform: scale(2.8); opacity: 0; }
+  50% { opacity: 0.3; }
 }
 
 @keyframes fade-slide-up {
-  from { opacity: 0; transform: translateY(8px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes flow-dash {
-  to { stroke-dashoffset: -24; }
+@keyframes pulse-ring {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50% { opacity: 0.2; transform: scale(1.15); }
 }
 
-@keyframes particle-float {
-  0%, 100% { transform: translate(0,0); opacity: 0.6; }
-  33% { transform: translate(var(--dx), var(--dy)); opacity: 1; }
-  66% { transform: translate(calc(var(--dx)*0.5), calc(var(--dy)*1.5)); opacity: 0.8; }
-}
+.text-orange { color: var(--brand-orange); }
+.text-purple { color: var(--bg2); }
+.text-chrome { color: var(--bg3); }
 
-@keyframes neon-pulse {
-  0%, 100% { text-shadow: 0 0 8px var(--blue), 0 0 20px rgba(0,212,255,0.4); }
-  50% { text-shadow: 0 0 16px var(--blue), 0 0 40px rgba(0,212,255,0.7); }
-}
-
-/* Utility Classes */
-.glow-blue { box-shadow: 0 0 20px rgba(0,212,255,0.35); }
-.glow-purple { box-shadow: 0 0 20px rgba(123,97,255,0.35); }
-.glow-red { box-shadow: 0 0 20px rgba(255,77,106,0.35); }
-.text-neon { animation: neon-pulse 3s ease-in-out infinite; color: var(--blue); }
-
-.scroll-y {
-  overflow-y: auto;
-}
-.scroll-y::-webkit-scrollbar {
-  width: 6px;
-}
-.scroll-y::-webkit-scrollbar-track {
-  background: var(--bg0); 
-}
-.scroll-y::-webkit-scrollbar-thumb {
-  background: var(--border2); 
-  border-radius: 4px;
-}
+/* Scrollbar */
+.scroll-y { overflow-y: auto; }
+.scroll-y::-webkit-scrollbar { width: 4px; }
+.scroll-y::-webkit-scrollbar-track { background: transparent; }
+.scroll-y::-webkit-scrollbar-thumb { background: rgba(221, 214, 254, 0.2); border-radius: 4px; }
+.scroll-y::-webkit-scrollbar-thumb:hover { background: var(--bg2); }

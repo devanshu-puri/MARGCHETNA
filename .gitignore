@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# python and datasets
+__pycache__/
+v1.0-mini/
+v1.0-minii/
